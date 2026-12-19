@@ -1,0 +1,298 @@
+/* মাতৃকণ্ঠ / Matrikontho — "Split stage" theme.
+   Laptop: plum voice panel on the left (sticky), flow cards on the right.
+   Phone (<= 640px, Streamlit stacks columns): panel on top; from step 2 the
+   big mic hides and only "what you said" stays, so the buttons fit on screen. */
+
+:root {
+  --mk-plum: #9b3a6b;
+  --mk-plum-dark: #5b1a42;
+  --mk-plum-ink: #3b1f2b;
+  --mk-blush: #ffd7e6;
+  --mk-chip: #ffe1ea;
+  --mk-line: #f1dde4;
+  --mk-muted: #8a6675;
+  --mk-bg: #fff8f6;
+  --mk-card-shadow: 0 2px 14px rgba(91, 26, 66, 0.08);
+}
+
+/* ---------- page ---------- */
+.stApp { background: var(--mk-bg); color: var(--mk-plum-ink); }
+header[data-testid="stHeader"] { background: transparent; }
+
+.block-container,
+[data-testid="stMainBlockContainer"] {
+  max-width: 1320px !important;
+  padding-top: 1.6rem !important;
+  padding-left: 2.2rem !important;
+  padding-right: 2.2rem !important;
+}
+
+/* ---------- tabs ---------- */
+[data-baseweb="tab-list"] { gap: 6px; border-bottom: 1px solid var(--mk-line); }
+[data-baseweb="tab"] { font-weight: 600; color: var(--mk-muted); }
+[data-baseweb="tab"][aria-selected="true"] { color: var(--mk-plum); }
+[data-baseweb="tab-highlight"] { background-color: var(--mk-plum) !important; }
+
+/* ---------- buttons ---------- */
+[data-testid^="stBaseButton-primary"] {
+  background: var(--mk-plum) !important;
+  border-color: var(--mk-plum) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(155, 58, 107, 0.25);
+}
+[data-testid^="stBaseButton-primary"]:hover {
+  background: var(--mk-plum-dark) !important;
+  border-color: var(--mk-plum-dark) !important;
+}
+[data-testid^="stBaseButton-secondary"] {
+  background: #fff !important;
+  border: 1px solid #e8d3db !important;
+  color: var(--mk-plum-ink) !important;
+}
+[data-testid^="stBaseButton-secondary"]:hover { border-color: var(--mk-plum) !important; color: var(--mk-plum) !important; }
+
+/* symptom chips */
+[data-testid="stBaseButton-pillsActive"] {
+  background: var(--mk-chip) !important;
+  border-color: var(--mk-plum) !important;
+  color: var(--mk-plum) !important;
+  font-weight: 600;
+}
+[data-testid="stBaseButton-pills"] { background: #fff !important; border-color: #ead7de !important; }
+
+/* inputs */
+[data-baseweb="input"], [data-baseweb="textarea"], [data-baseweb="select"] > div {
+  border-radius: 10px !important;
+}
+
+/* ---------- left: voice stage ---------- */
+[data-testid="stColumn"]:has(.st-key-mk_stage) {
+  position: sticky;
+  top: 3.8rem;
+  align-self: flex-start;
+}
+
+.st-key-mk_stage {
+  background: radial-gradient(circle at 28% 12%, #a8457a 0%, var(--mk-plum-dark) 72%);
+  border-radius: 24px;
+  padding: 24px 26px 22px;
+  min-height: calc(100vh - 8rem);
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(91, 26, 66, 0.28);
+  overflow: hidden;
+}
+
+.mk-stage-top { display: flex; justify-content: space-between; align-items: center; }
+.mk-stage-name { font-size: 1.55rem; font-weight: 700; line-height: 1.2; color: #fff; }
+.mk-stage-tag { font-size: 0.85rem; opacity: 0.78; color: #fff; }
+.mk-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.16);
+  font-weight: 700; color: #fff;
+}
+
+.mk-stage-hero { text-align: center; padding: 34px 0 18px; }
+.mk-ring-wrap { position: relative; width: 190px; height: 190px; margin: 0 auto; display: grid; place-items: center; }
+.mk-ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+}
+.mk-ring.r1 { animation: mkBreath 3.2s ease-in-out infinite; }
+.mk-ring.r2 { inset: 26px; background: rgba(255, 255, 255, 0.09); animation: mkBreath 3.2s ease-in-out 0.4s infinite; }
+.mk-stage-mic {
+  position: relative; width: 108px; height: 108px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--mk-blush); color: var(--mk-plum-dark);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+.mk-stage-mic svg { width: 46px; height: 46px; }
+.mk-stage-title { margin-top: 26px; font-size: 1.2rem; font-weight: 600; color: #fff; }
+.mk-stage-sub { margin-top: 2px; font-size: 0.92rem; opacity: 0.75; color: #fff; }
+
+.mk-stage-wave { display: flex; gap: 4px; justify-content: center; align-items: center; height: 34px; margin-top: 12px; }
+.mk-stage-wave i {
+  display: block; width: 4px; height: 26px; border-radius: 3px;
+  background: var(--mk-blush); opacity: 0.45;
+  transform: scaleY(0.18);
+  transition: transform 0.09s linear, opacity 0.3s ease;
+}
+.mk-stage-wave i:nth-child(2n) { animation-delay: 0.15s; }
+.mk-stage-wave i:nth-child(3n) { animation-delay: 0.3s; }
+.mk-stage-wave i:nth-child(4n) { animation-delay: 0.45s; }
+.mk-stage-wave i:nth-child(5n) { animation-delay: 0.6s; }
+
+.mk-heard {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px; padding: 12px 14px; margin: 4px 0 14px;
+}
+.mk-heard-mic {
+  flex: none; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--mk-blush); color: var(--mk-plum-dark);
+}
+.mk-heard-mic svg { width: 18px; height: 18px; }
+.mk-heard-label { font-size: 0.78rem; opacity: 0.7; color: #fff; }
+.mk-heard-text { font-size: 0.95rem; line-height: 1.5; color: #fff; }
+
+/* recorder + its caption/messages inside the plum panel */
+.st-key-mk_stage [data-testid="stAudioInput"] {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 16px;
+  padding: 4px 6px;
+}
+.st-key-mk_stage [data-testid="stWidgetLabel"] p,
+.st-key-mk_stage [data-testid="stCaptionContainer"],
+.st-key-mk_stage [data-testid="stCaptionContainer"] p { color: rgba(255, 255, 255, 0.82) !important; }
+.st-key-mk_stage [data-testid^="stBaseButton-secondary"] {
+  background: var(--mk-blush) !important;
+  border-color: var(--mk-blush) !important;
+  color: var(--mk-plum-dark) !important;
+  font-weight: 700;
+}
+
+@keyframes mkBreath { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.06); opacity: 0.7; } }
+@keyframes mkWave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+
+/* ---------- right: flow ---------- */
+.mk-steps { display: flex; align-items: center; gap: 10px; margin: 6px 0 14px; }
+.mk-step { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; color: var(--mk-muted); white-space: nowrap; }
+.mk-step .n {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--mk-line); color: var(--mk-plum-dark);
+  font-weight: 700; font-size: 0.85rem;
+}
+.mk-step.active { color: var(--mk-plum-ink); font-weight: 700; }
+.mk-step.active .n { background: var(--mk-plum); color: #fff; box-shadow: 0 0 0 5px rgba(155, 58, 107, 0.15); }
+.mk-step.done .n { background: var(--mk-plum); color: #fff; }
+.mk-step-line { flex: 1; height: 2px; min-width: 16px; background: var(--mk-line); border-radius: 2px; }
+
+.mk-disclaimer {
+  font-size: 0.86rem; color: #7c5a1d;
+  background: #fff6e0; border: 1px solid #f6e3b5;
+  border-radius: 12px; padding: 9px 13px; margin-bottom: 14px;
+}
+
+[class*="st-key-mk_card"] {
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: var(--mk-card-shadow);
+  border: 1px solid #f6e6ec;
+}
+[class*="st-key-mk_card"] hr { display: none; }
+[class*="st-key-mk_card"] h3 { color: var(--mk-plum-dark); font-size: 1.15rem; padding-top: 0; }
+[class*="st-key-mk_card"] h4 { color: var(--mk-plum); font-size: 1rem; }
+
+/* ---------- login & health-worker brand (kept centered) ---------- */
+.mk-brand {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; width: 100%; margin: 12px auto 18px; gap: 8px;
+}
+.mk-brand svg, .mk-brand img { display: block; margin: 0 auto; width: 96px; height: 96px; object-fit: contain; }
+.mk-brand-name { font-size: 1.45rem; font-weight: 700; color: var(--mk-plum-dark); }
+.mk-brand-tag { font-size: 0.92rem; color: var(--mk-muted); }
+
+/* ---------- phone ---------- */
+@media (max-width: 640px) {
+  .block-container,
+  [data-testid="stMainBlockContainer"] {
+    padding-left: 0.9rem !important;
+    padding-right: 0.9rem !important;
+    padding-top: 0.8rem !important;
+  }
+  [data-testid="stColumn"]:has(.st-key-mk_stage) { position: static; }
+  [data-testid="stHorizontalBlock"]:has(.st-key-mk_stage) { gap: 1rem !important; }
+  .st-key-mk_stage { min-height: 0; border-radius: 0 0 26px 26px; padding: 20px 18px 18px; }
+  .mk-stage-hero { padding: 22px 0 10px; }
+  .mk-ring-wrap { width: 160px; height: 160px; }
+  .mk-stage-mic { width: 92px; height: 92px; }
+  .mk-stage-hero.is-compact { display: none; }
+  .mk-heard { margin-top: 14px; }
+  .mk-step { font-size: 0.8rem; gap: 5px; }
+  .mk-step .n { width: 22px; height: 22px; }
+  [class*="st-key-mk_card"] { padding: 16px; border-radius: 16px; }
+}
+
+
+
+/* recorder label sits inside the white recorder box */
+.st-key-mk_stage [data-testid="stAudioInput"] [data-testid="stWidgetLabel"] p { color: var(--mk-plum-dark) !important; font-weight: 600; }
+.st-key-mk_card_info [data-testid="stExpander"] details { border: none; }
+.st-key-mk_card_info:has([data-testid="stExpander"]) { padding: 6px 10px; }
+
+/* logo next to the name in the plum panel */
+.mk-stage-brand { display: flex; align-items: center; gap: 12px; }
+.mk-stage-brand svg { width: 46px; height: 48px; flex: none; }
+
+/* ================= animations ================= */
+
+/* 1. voice wave: still at rest, alive while recording.
+   CSS fallback animates the bars; ui/voice_viz.py adds .is-live and drives
+   them from the real mic level instead. */
+.mk-stage-title .rec, .mk-stage-title .think { display: none; }
+.st-key-mk_stage:has(button[aria-label="Stop recording"]) .mk-stage-title .idle { display: none; }
+.st-key-mk_stage:has(button[aria-label="Stop recording"]) .mk-stage-title .rec { display: inline; }
+.st-key-mk_stage:has(button[aria-label="Stop recording"]) .mk-stage-wave i { opacity: 0.95; animation: mkWave 0.9s ease-in-out infinite; }
+.st-key-mk_stage.is-live .mk-stage-wave i { animation: none; }
+.st-key-mk_stage:has(button[aria-label="Stop recording"]) .mk-ring.r1 { animation-duration: 1.2s; background: rgba(255, 111, 156, 0.22); }
+.st-key-mk_stage:has(button[aria-label="Stop recording"]) .mk-ring.r2 { animation-duration: 1.2s; }
+.st-key-mk_stage:has(button[aria-label="Stop recording"]) .mk-stage-mic { animation: mkMicGlow 1.2s ease-in-out infinite; }
+
+/* 2. thinking: any spinner on the page (transcribing / analysing) */
+[data-testid="stAppViewContainer"]:has([data-testid="stSpinner"]) .st-key-mk_stage .mk-stage-title .idle,
+[data-testid="stAppViewContainer"]:has([data-testid="stSpinner"]) .st-key-mk_stage .mk-stage-title .rec { display: none; }
+[data-testid="stAppViewContainer"]:has([data-testid="stSpinner"]) .st-key-mk_stage .mk-stage-title .think {
+  display: inline; animation: mkFade 1.4s ease-in-out infinite;
+}
+[data-testid="stAppViewContainer"]:has([data-testid="stSpinner"]) .st-key-mk_stage .mk-ring.r1 {
+  background: transparent;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  border-top-color: var(--mk-blush);
+  animation: mkSpin 1.1s linear infinite;
+}
+[data-testid="stAppViewContainer"]:has([data-testid="stSpinner"]) .st-key-mk_stage .mk-stage-wave i { opacity: 0.25; }
+
+/* 3. risk card reveal */
+.risk-card { animation: mkRise 0.45s cubic-bezier(.2, .8, .3, 1) both; }
+.risk-card.risk-high { animation: mkRise 0.45s cubic-bezier(.2, .8, .3, 1) both, mkAlert 0.9s ease-out 0.45s 2; }
+.risk-card.risk-low { animation: mkRise 0.45s cubic-bezier(.2, .8, .3, 1) both, mkCalm 1.6s ease-out 0.45s 1; }
+
+/* 4. stepper progress */
+.mk-step-line { position: relative; overflow: hidden; }
+.mk-step-line::after {
+  content: ""; position: absolute; inset: 0; border-radius: 2px;
+  background: var(--mk-plum); transform-origin: left; transform: scaleX(0);
+}
+.mk-step-line.filled::after { transform: scaleX(1); }
+.mk-step-line.fill::after { animation: mkFill 0.6s ease-out 0.1s forwards; }
+.mk-step.just .n { animation: mkPop 0.45s cubic-bezier(.3, 1.6, .5, 1) both; }
+.mk-step.active .n { animation: mkActive 2.4s ease-in-out infinite; }
+
+/* 5. cards arrive one after another */
+[class*="st-key-mk_card"] { animation: mkRise 0.4s ease-out both; }
+.st-key-mk_card_confirm { animation-delay: 0.08s; }
+.st-key-mk_card_result { animation-delay: 0.12s; }
+.st-key-mk_card_dispatch { animation-delay: 0.24s; }
+.st-key-mk_voice_viz { display: none; }
+
+@keyframes mkMicGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 111, 156, 0.55), 0 10px 28px rgba(0,0,0,.25); }
+                       50% { box-shadow: 0 0 0 14px rgba(255, 111, 156, 0), 0 10px 28px rgba(0,0,0,.25); } }
+@keyframes mkSpin { to { transform: rotate(360deg); } }
+@keyframes mkFade { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes mkRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes mkAlert { 0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); } 100% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); } }
+@keyframes mkCalm { 0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.35); } 100% { box-shadow: 0 0 0 18px rgba(22, 163, 74, 0); } }
+@keyframes mkFill { to { transform: scaleX(1); } }
+@keyframes mkPop { 0% { transform: scale(0.4); } 100% { transform: scale(1); } }
+@keyframes mkActive { 0%, 100% { box-shadow: 0 0 0 5px rgba(155, 58, 107, 0.15); } 50% { box-shadow: 0 0 0 8px rgba(155, 58, 107, 0.06); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-key-mk_stage *, .risk-card, .mk-step .n, .mk-step-line::after, [class*="st-key-mk_card"] {
+    animation: none !important; transition: none !important;
+  }
+  .mk-step-line.fill::after { transform: scaleX(1); }
+}

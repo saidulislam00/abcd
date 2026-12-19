@@ -1,0 +1,32 @@
+[project]
+name = "matrikontho-api"
+version = "0.1.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "supabase>=2.0",
+    "google-genai>=1.0",
+    "requests>=2.31",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+# Local speech-to-text. Too heavy for Railway's free plan; install with `uv sync --extra whisper`.
+whisper = [
+    "faster-whisper==1.2.1",
+    "av>=18.1.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.uv]
+package = false
